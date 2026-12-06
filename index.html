@@ -757,7 +757,7 @@ function thFb(){if(!elArm||!AU||sndI!==N-1)return;AU.loop=true;if(AU.paused||AU.
 function thKill(){if(!TC)return;thOn=false;clearInterval(thIv);thSrc.forEach(s=>{try{s.stop()}catch(e){}});thSrc=[];thNext=0}
 function thStop(){if(!TC||!thOn)return;thOn=false;clearInterval(thIv);const t=TC.currentTime;TG.gain.cancelScheduledValues(t);TG.gain.setValueAtTime(TG.gain.value,t);TG.gain.linearRampToValueAtTime(0,t+.9);
   setTimeout(()=>{if(thOn)return;thSrc.forEach(s=>{try{s.stop()}catch(e){}});thSrc=[];thNext=0},1000)}
-function thTick(){const wI=sndOn&&!rew&&!gOpen&&vy<intro*.5&&lastQ<=0;if(elArm&&(!sndOn||rew||(shown<N-1&&lastQ<=0)))elArm=false;const wE=elArm,want=wI||wE,u=wE?prevURL(N-1):THC[THK];
+function thTick(){const wI=sndOn&&!gOpen&&vy<intro*.5&&lastQ<=0;if(rew&&sndOn&&!elArm&&vy>=intro*.5&&(shown===N-1||lastQ>0))elArm=true;if(elArm&&(!sndOn||(rew?vy<intro*.5:(shown<N-1&&lastQ<=0))))elArm=false;const wE=elArm,want=wI||wE,u=wE?prevURL(N-1):THC[THK];
   if(want===thW&&u===thU)return;if(thOn&&u!==thU)thKill();thW=want;thU=u;thMeta=wE?[S[N-1][0],S[N-1][1]]:['Starlight','Muse'];if(want){thFail=false;thStart()}else thStop()}
 ['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(thW&&!thOn){thFail=false;thStart()}else if(TC&&TC.state!=='running')TC.resume().catch(()=>{})},true));
 function sndStop(){if(!AU)return;xfKill();clearTimeout(sndT);if(!AU.paused)fadeTo(0,450,()=>AU.pause())}
